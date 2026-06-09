@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion Sandy Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F9F5EE;--ivory:#F2EBD9;--charcoal:#1C1C1E;--warm-gray:#6B6359;
+  --light-warm:#B5A898;--accent:#8B6F47;--wa-green:#25D366;--wa-dark:#128C7E;
+  --border:rgba(139,111,71,0.2);--border2:rgba(139,111,71,0.35);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);min-height:100vh}
+nav{background:var(--cream);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;letter-spacing:.14em;text-transform:uppercase}
+.logo span{font-style:italic;color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:13px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-gray);text-decoration:none;cursor:pointer}
+.nav-links a:hover{color:var(--accent)}
+.nav-actions{display:flex;gap:1rem;align-items:center}
+.nav-icon{font-size:18px;color:var(--warm-gray);cursor:pointer;transition:color .2s}
+.nav-icon:hover{color:var(--accent)}
+.cart-btn{position:relative;background:none;border:none;cursor:pointer;padding:4px}
+.cart-badge{position:absolute;top:-4px;right:-6px;background:var(--accent);color:#fff;font-size:10px;font-weight:500;min-width:17px;height:17px;border-radius:50%;display:none;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif}
+.cart-badge.show{display:flex}
+
+.hero{background:var(--ivory);padding:5rem 2rem;text-align:center;border-bottom:1px solid var(--border)}
+.hero-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;font-weight:500}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,6vw,72px);font-weight:300;line-height:1.1;margin-bottom:1rem}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{font-size:15px;color:var(--warm-gray);max-width:440px;margin:0 auto 2rem;line-height:1.7;font-weight:300}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--charcoal);color:#fff;padding:13px 30px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s;font-family:'DM Sans',sans-serif}
+.hero-cta:hover{background:var(--accent)}
+
+.categories{display:flex;gap:.75rem;overflow-x:auto;padding:1.25rem 2rem;border-bottom:1px solid var(--border);scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;padding:7px 18px;border:1px solid var(--border2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-gray);cursor:pointer;transition:all .2s;white-space:nowrap;background:transparent;font-family:'DM Sans',sans-serif}
+.cat-pill:hover,.cat-pill.active{background:var(--charcoal);color:#fff;border-color:var(--charcoal)}
+
+.section{padding:3rem 2rem}
+.section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;letter-spacing:.04em}
+.section-title em{font-style:italic;color:var(--accent)}
+.view-all{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);cursor:pointer;text-decoration:none}
+
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem}
+.product-card{background:#fff;border:1px solid var(--border);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(28,28,30,.07)}
+.product-card:hover .card-actions{opacity:1}
+.product-img{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-img i{font-size:52px;opacity:.12;color:var(--accent)}
+.product-img img{width:100%;height:100%;object-fit:cover;display:block}
+.img-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--ivory);border:2px dashed var(--border2)}
+.img-placeholder i{font-size:32px;color:var(--light-warm);opacity:1}
+.img-placeholder span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--light-warm);font-family:'DM Sans',sans-serif}
+.badge{position:absolute;top:10px;left:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;font-weight:500}
+.badge-new{background:var(--charcoal);color:#fff}
+.badge-sale{background:var(--accent);color:#fff}
+.card-actions{position:absolute;bottom:0;left:0;right:0;opacity:0;transition:opacity .2s;padding:10px;display:flex;gap:7px;background:linear-gradient(to top,rgba(249,245,238,.97) 65%,transparent);padding-top:28px}
+.btn-cart{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--charcoal);color:#fff;border:none;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:.07em;cursor:pointer;transition:background .2s;text-transform:uppercase}
+.btn-cart:hover{background:var(--accent)}
+.btn-wa{display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:var(--wa-green);border:none;cursor:pointer;color:#fff;font-size:17px;transition:background .2s;flex-shrink:0}
+.btn-wa:hover{background:var(--wa-dark)}
+.btn-wish{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:var(--cream);border:1px solid var(--border);cursor:pointer;transition:all .2s;color:var(--warm-gray);font-size:15px;flex-shrink:0}
+.btn-wish:hover,.btn-wish.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card-info{padding:.85rem}
+.card-category{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--light-warm);margin-bottom:3px}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;line-height:1.3;margin-bottom:6px}
+.card-price{display:flex;align-items:baseline;gap:7px}
+.price-current{font-size:14px;font-weight:500}
+.price-old{font-size:12px;color:var(--light-warm);text-decoration:line-through}
+
+/* CART DRAWER */
+.drawer-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(28,28,30,.45)}
+.drawer-overlay.open{display:block}
+.cart-drawer{position:fixed;top:0;right:-420px;width:420px;max-width:100vw;height:100vh;background:var(--cream);border-left:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:right .3s ease}
+.cart-drawer.open{right:0}
+.drawer-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--ivory)}
+.drawer-header h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;letter-spacing:.04em}
+.drawer-close{background:none;border:none;font-size:20px;color:var(--warm-gray);cursor:pointer;padding:4px}
+.drawer-close:hover{color:var(--charcoal)}
+.cart-items{flex:1;overflow-y:auto;padding:1rem 1.5rem;display:flex;flex-direction:column;gap:.85rem}
+.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;gap:1rem}
+.cart-empty i{font-size:48px;color:var(--light-warm)}
+.cart-item{display:flex;gap:1rem;padding:1rem;background:#fff;border:1px solid var(--border)}
+.item-img{width:60px;height:72px;display:flex;align-items:center;justify-content:center;background:var(--ivory);flex-shrink:0;font-size:22px;color:var(--accent)}
+.item-details{flex:1;min-width:0}
+.item-cat{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--light-warm);margin-bottom:2px}
+.item-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;margin-bottom:4px}
+.item-price{font-size:14px;font-weight:500;color:var(--accent)}
+.item-controls{display:flex;align-items:center;margin-top:8px}
+.qty-btn{width:28px;height:28px;border:1px solid var(--border2);background:var(--cream);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--charcoal);transition:background .15s}
+.qty-btn:hover{background:var(--ivory)}
+.qty-num{width:36px;height:28px;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;background:#fff}
+.item-remove{margin-left:auto;background:none;border:none;color:var(--light-warm);cursor:pointer;font-size:15px;padding:4px;transition:color .15s}
+.item-remove:hover{color:#c0392b}
+.cart-footer{border-top:1px solid var(--border);padding:1.25rem 1.5rem;background:var(--ivory)}
+.cart-summary{margin-bottom:1rem}
+.summary-row{display:flex;justify-content:space-between;font-size:13px;color:var(--warm-gray);margin-bottom:6px}
+.summary-row.total{font-size:16px;font-weight:500;color:var(--charcoal);border-top:1px solid var(--border);padding-top:10px;margin-top:6px}
+.checkout-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--charcoal);color:#fff;border:none;padding:13px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-bottom:8px}
+.checkout-btn:hover{background:var(--accent)}
+.wa-checkout{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa-green);color:#fff;border:none;padding:12px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.wa-checkout:hover{background:var(--wa-dark)}
+
+/* WA MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(28,28,30,.55);align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--cream);max-width:420px;width:100%;border:1px solid var(--border);position:relative;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-header{background:var(--wa-green);padding:1.1rem 1.4rem;display:flex;align-items:center;gap:12px}
+.modal-header i{font-size:22px;color:#fff}
+.modal-header h3{font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;color:#fff;margin-bottom:1px}
+.modal-header p{font-size:11px;color:rgba(255,255,255,.8)}
+.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:rgba(255,255,255,.8);font-size:19px;cursor:pointer}
+.modal-close:hover{color:#fff}
+.modal-body{padding:1.4rem}
+.preview-box{display:flex;align-items:center;gap:1rem;padding:.9rem;background:var(--ivory);border:1px solid var(--border);margin-bottom:1.1rem}
+.preview-icon{width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--border);font-size:22px;flex-shrink:0}
+.preview-info .pname{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400}
+.preview-info .pcat{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--warm-gray)}
+.preview-info .pprice{font-size:13px;font-weight:500;color:var(--accent);margin-top:2px}
+.enq-opts{display:flex;flex-direction:column;gap:7px}
+.enq-btn{display:flex;align-items:center;gap:11px;padding:11px 14px;background:#fff;border:1px solid var(--border);cursor:pointer;transition:all .2s;text-align:left;font-family:'DM Sans',sans-serif;color:var(--charcoal);font-size:13px}
+.enq-btn:hover{border-color:var(--wa-green);background:#f0fff6}
+.enq-btn i{font-size:17px;color:var(--wa-green);width:22px;text-align:center}
+.enq-btn .sub{font-size:11px;color:var(--warm-gray);margin-top:1px}
+.wa-big{width:100%;margin-top:.9rem;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--wa-green);color:#fff;border:none;padding:13px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.wa-big:hover{background:var(--wa-dark)}
+
+/* FOOTER BANNER */
+.wa-banner{background:var(--charcoal);color:#fff;padding:3rem 2rem;text-align:center}
+.wa-banner .bicon{font-size:38px;color:var(--wa-green);margin-bottom:.85rem;display:block}
+.wa-banner h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:.65rem}
+.wa-banner h2 em{font-style:italic;color:var(--wa-green)}
+.wa-banner p{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:1.25rem}
+.wa-num{font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--wa-green);margin-bottom:1.25rem;display:block}
+.wa-direct{display:inline-flex;align-items:center;gap:8px;background:var(--wa-green);color:#fff;padding:11px 26px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:none;transition:background .2s;font-family:'DM Sans',sans-serif}
+.wa-direct:hover{background:var(--wa-dark)}
+.footer-bottom{background:var(--ivory);padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);flex-wrap:wrap;gap:.85rem}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;letter-spacing:.12em;text-transform:uppercase}
+.footer-logo span{font-style:italic;color:var(--accent)}
+.footer-links{display:flex;gap:1.25rem;list-style:none}
+.footer-links a{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-gray);text-decoration:none}
+.footer-links a:hover{color:var(--accent)}
+
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--charcoal);color:#fff;padding:10px 20px;font-size:13px;font-family:'DM Sans',sans-serif;border-radius:2px;transition:transform .3s ease;z-index:500;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Fashion Sandy <span>Collection</span></div>
+  <ul class="nav-links">
+    <li><a onclick="filterCat(null,'All')">Collection</a></li>
+    <li><a onclick="filterCat(null,'new')">New In</a></li>
+  </ul>
+  <div class="nav-actions">
+    <i class="fa-regular fa-magnifying-glass nav-icon"></i>
+    <i class="fa-regular fa-heart nav-icon"></i>
+    <button class="cart-btn nav-icon" onclick="openCart()" aria-label="Open cart">
+      <i class="fa-regular fa-bag-shopping" style="font-size:18px;color:var(--warm-gray)"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Summer Collection 2026</p>
+  <h1>Where Style<br>Meets <em>Elegance</em></h1>
+  <p>Curated pieces for the modern wardrobe — crafted with intention, worn with confidence.</p>
+  <button class="hero-cta" onclick="document.querySelector('.categories').scrollIntoView({behavior:'smooth'})">
+    <i class="fa-regular fa-arrow-down" style="font-size:11px"></i> Explore the Collection
+  </button>
+</section>
+
+<!-- CATEGORY PILLS -->
+<div class="categories" id="catStrip">
+  <button class="cat-pill active" onclick="filterCat(this,'All')">All</button>
+  <button class="cat-pill" onclick="filterCat(this,'new')">New In</button>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Women's <em>Collection</em></h2>
+    <a class="view-all">View All →</a>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- WHATSAPP BANNER -->
+<div class="wa-banner">
+  <i class="fa-brands fa-whatsapp bicon"></i>
+  <h2>Shop via <em>WhatsApp</em></h2>
+  <p>Chat with our stylists — personalised advice, stock checks, or place your order directly.</p>
+  <span class="wa-num">+44 7466 327541</span>
+  <button class="wa-direct" onclick="openWA('general','Hello! I would like to learn more about Fashion Sandy Collection collections.')">
+    <i class="fa-brands fa-whatsapp" style="font-size:16px"></i> Chat with a Stylist
+  </button>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-bottom">
+  <div class="footer-logo">Fashion Sandy <span>Collection</span></div>
+  <ul class="footer-links">
+    <li><a href="#">Size Guide</a></li>
+    <li><a href="#">Delivery</a></li>
+    <li><a href="#">Returns</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <p style="font-size:11px;color:var(--warm-gray)">© 2026 Fashion Sandy Collection. All rights reserved.</p>
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h2>Your Bag <span id="drawerCount" style="font-size:16px;color:var(--warm-gray)"></span></h2>
+    <button class="drawer-close" onclick="closeCart()"><i class="fa-regular fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+
+    <button class="checkout-btn"><i class="fa-regular fa-credit-card" style="font-size:15px"></i> Checkout Securely</button>
+    <button class="wa-checkout" onclick="checkoutViaWA()"><i class="fa-brands fa-whatsapp" style="font-size:17px"></i> Order via WhatsApp</button>
+  </div>
+</div>
+
+<!-- WA MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <i class="fa-brands fa-whatsapp"></i>
+      <div><h3>WhatsApp Enquiry</h3><p>Fashion Sandy Collection — we reply within 30 minutes</p></div>
+      <button class="modal-close" onclick="closeModal()"><i class="fa-regular fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="preview-box">
+        <div class="preview-icon" id="modalIcon"></div>
+        <div class="preview-info">
+          <p class="pcat" id="modalCat"></p>
+          <p class="pname" id="modalName"></p>
+        </div>
+      </div>
+      <div class="enq-opts">
+        <button class="enq-btn" onclick="sendEnquiry('availability')">
+          <i class="fa-regular fa-circle-check"></i>
+          <div><div>Check Availability</div><div class="sub">Ask about sizes and stock</div></div>
+        </button>
+        <button class="enq-btn" onclick="sendEnquiry('styling')">
+          <i class="fa-regular fa-shirt"></i>
+          <div><div>Styling Advice</div><div class="sub">Personalised outfit ideas</div></div>
+        </button>
+        <button class="enq-btn" onclick="sendEnquiry('custom')">
+          <i class="fa-regular fa-pen-ruler"></i>
+          <div><div>Custom / Bespoke Order</div><div class="sub">Tailoring or alterations</div></div>
+        </button>
+      </div>
+      <button class="wa-big" onclick="sendEnquiry('general')">
+        <i class="fa-brands fa-whatsapp" style="font-size:18px"></i> Open WhatsApp Chat
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PHONE = '447466327541';
+
+// ============================================================
+//  FASHION SANDY COLLECTION — PRODUCT LIST
+//  To update each product:
+//    name     → product name e.g. 'Floral Maxi Dress'
+//    cat      → keep as 'Women' for this collection
+//    badge    → 'new' (New In label) | null (none)
+//    image    → filename e.g. 'product1.jpg'  ← put image in same folder as this file
+//               OR a full URL: 'https://yoursite.com/product1.jpg'
+//               Leave as null to show the placeholder until you add a photo
+// ============================================================
+const products = [
+  { id:1, name:'Product Name 1', cat:'Women', badge:'new',  image:'product1.jpeg' },
+  { id:2, name:'Product Name 2', cat:'Women', badge:null,   image:'product2.jpeg' },
+  { id:3, name:'Product Name 3', cat:'Women', badge:'new',  image:'product3.jpeg' },
+  { id:4, name:'Product Name 4', cat:'Women', badge:null,   image:'product4.jpeg' },
+  { id:5, name:'Product Name 5', cat:'Women', badge:'new',  image:'product5.jpeg' },
+  { id:6, name:'Product Name 6', cat:'Women', badge:null,   image:'product6.jpeg' },
+  { id:7, name:'Product Name 7', cat:'Women', badge:null, image:'product7.jpeg' },
+  { id:8, name:'Product Name 8', cat:'Women', badge:null,   image:'product8.jpeg' },
+];
+
+let cart = {}, wishlist = new Set(), activeFilter = 'All', currentProduct = null;
+
+function fmt(n) { return '£' + n.toFixed(0); }
+
+function addToCart(id, e) {
+  if (e) e.stopPropagation();
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  showToast(products.find(x => x.id === id).name + ' added to bag');
+}
+function removeFromCart(id) { delete cart[id]; updateCartUI(); renderCartItems(); }
+function changeQty(id, d) {
+  cart[id] = (cart[id] || 0) + d;
+  if (cart[id] <= 0) delete cart[id];
+  updateCartUI(); renderCartItems();
+}
+function updateCartUI() {
+  const t = Object.values(cart).reduce((a, b) => a + b, 0);
+  const b = document.getElementById('cartBadge');
+  b.textContent = t; b.classList.toggle('show', t > 0);
+}
+function cartTotal() {
+  return Object.entries(cart).reduce((s, [id, q]) => {
+    const p = products.find(x => x.id == id);
+    return s + (p ? p.price * q : 0);
+  }, 0);
+}
+function openCart() {
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+  renderCartItems();
+}
+function closeCart() {
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+function renderCartItems() {
+  const el = document.getElementById('cartItems'), footer = document.getElementById('cartFooter');
+  const keys = Object.keys(cart), count = Object.values(cart).reduce((a, b) => a + b, 0);
+  document.getElementById('drawerCount').textContent = count > 0 ? '(' + count + ')' : '';
+  if (!keys.length) {
+    el.innerHTML = '<div class="cart-empty"><i class="fa-regular fa-bag-shopping"></i><p style="font-family:\'Cormorant Garamond\',serif;font-size:18px;font-weight:300">Your bag is empty</p><p style="font-size:14px;color:var(--warm-gray)">Add some pieces to get started</p></div>';
+    footer.style.display = 'none'; return;
+  }
+  footer.style.display = 'block';
+  el.innerHTML = keys.map(id => {
+    const p = products.find(x => x.id == id), q = cart[id];
+    return `<div class="cart-item">
+      <div class="item-img">${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">` : `<i class="fa-regular fa-image" style="color:var(--light-warm)"></i>`}</div>
+      <div class="item-details">
+        <p class="item-cat">${p.cat}</p>
+        <p class="item-name">${p.name}</p>
+        <div class="item-controls">
+          <button class="qty-btn" onclick="changeQty(${id},-1)">−</button>
+          <div class="qty-num">${q}</div>
+          <button class="qty-btn" onclick="changeQty(${id},1)">+</button>
+          <button class="item-remove" onclick="removeFromCart(${id})" aria-label="Remove"><i class="fa-regular fa-trash"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function checkoutViaWA() {
+  const lines = Object.entries(cart).map(([id, q]) => {
+    const p = products.find(x => x.id == id);
+    return `• ${p.name} x${q}`;
+  }).join('\n');
+  openWA('order', `Hello! I'd like to place an order with Fashion Sandy Collection:\n\n${lines}\n\nCould you confirm availability and arrange payment? Thank you!`);
+}
+function filterCat(el, cat) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  activeFilter = cat;
+  let f;
+  if (cat === 'All') f = products;
+  else if (cat === 'new') f = products.filter(p => p.badge === 'new');
+  else f = products.filter(p => p.cat === cat);
+  renderProducts(f);
+}
+function toggleWish(e, id) {
+  e.stopPropagation();
+  if (wishlist.has(id)) wishlist.delete(id); else wishlist.add(id);
+  let f;
+  if (activeFilter === 'All') f = products;
+  else if (activeFilter === 'new') f = products.filter(p => p.badge === 'new');
+  else f = products.filter(p => p.cat === activeFilter);
+  renderProducts(f);
+}
+function renderProducts(list) {
+  const grid = document.getElementById('productGrid');
+  if (!list.length) { grid.innerHTML = '<p style="color:var(--warm-gray);font-size:14px">No items in this category.</p>'; return; }
+  grid.innerHTML = list.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        ${p.image
+          ? `<img src="${p.image}" alt="${p.name}">`
+          : `<div class="img-placeholder"><i class="fa-regular fa-image"></i><span>Add Photo</span></div>`
+        }
+        ${p.badge ? `<span class="badge badge-${p.badge}">${p.badge === 'new' ? 'New In' : 'Sale'}</span>` : ''}
+      </div>
+      <div class="card-info">
+        <p class="card-category">${p.cat}</p>
+        <p class="card-name">${p.name}</p>
+
+      </div>
+      <div class="card-actions">
+        <button class="btn-cart" onclick="addToCart(${p.id},event)"><i class="fa-regular fa-bag-shopping"></i> Add to Bag</button>
+        <button class="btn-wa" onclick="openModal(${p.id},event)" title="WhatsApp enquiry"><i class="fa-brands fa-whatsapp"></i></button>
+        <button class="btn-wish ${wishlist.has(p.id) ? 'active' : ''}" onclick="toggleWish(event,${p.id})" title="Wishlist">
+          <i class="fa-${wishlist.has(p.id) ? 'solid' : 'regular'} fa-heart"></i>
+        </button>
+      </div>
+    </div>`).join('');
+}
+function openModal(id, e) {
+  if (e) e.stopPropagation();
+  currentProduct = products.find(p => p.id === id);
+  document.getElementById('modalIcon').innerHTML = currentProduct.image
+    ? `<img src="${currentProduct.image}" alt="${currentProduct.name}" style="width:100%;height:100%;object-fit:cover">`
+    : `<i class="fa-regular fa-image" style="font-size:22px;color:var(--light-warm)"></i>`;
+  document.getElementById('modalCat').textContent = currentProduct.cat;
+  document.getElementById('modalName').textContent = currentProduct.name;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+function handleOverlayClick(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+function sendEnquiry(type) {
+  if (!currentProduct) return;
+  const msgs = {
+    availability: `Hi! I'm interested in the *${currentProduct.name}* from Fashion Sandy Collection. Could you check what sizes are available?`,
+    styling:      `Hi Fashion Sandy Collection! I love the *${currentProduct.name}* — could you suggest what to pair with it?`,
+    custom:       `Hello Fashion Sandy Collection! I'd like to discuss a custom or bespoke version of the *${currentProduct.name}*. Could we talk through options?`,
+    general:      `Hi Fashion Sandy Collection! I'm enquiring about the *${currentProduct.name}*. Could you help me please?`,
+  };
+  openWA(type, msgs[type] || msgs.general);
+}
+function openWA(type, msg) { window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank'); }
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+renderProducts(products);
+</script>
+</body>
+</html>
